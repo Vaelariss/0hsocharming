@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OH. So Charming — Handmade Phone & Bag Charms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:   #fdf8f2;
+      --warm:    #f5ede0;
+      --pink:    #f9a8c9;
+      --blue:    #89c4e1;
+      --yellow:  #fde68a;
+      --green:   #a8e6cf;
+      --purple:  #c3b1e1;
+      --coral:   #ff8c7a;
+      --dark:    #2c2c2c;
+      --mid:     #6b6b6b;
+      --light:   #a0a0a0;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(253,248,242,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--pink); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--mid); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta {
+      background: var(--dark); color: #fff;
+      padding: 0.55rem 1.3rem; border-radius: 100px;
+      font-size: 0.85rem; font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 80px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--warm) 100%);
+      z-index: 0;
+    }
+    /* floating blobs */
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); opacity: 0.5;
+      pointer-events: none;
+    }
+    .blob-1 { width: 340px; height: 340px; background: var(--pink);   top: -80px;  right: 5%; }
+    .blob-2 { width: 260px; height: 260px; background: var(--blue);   bottom: 10%; left: -60px; }
+    .blob-3 { width: 200px; height: 200px; background: var(--yellow); top: 40%;   right: 30%; }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: flex; align-items: center;
+      gap: 4rem; max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--pink); color: #fff;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before { content: '✦'; }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: normal; color: var(--pink); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--mid); line-height: 1.7;
+      max-width: 480px; margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      background: var(--dark); color: #fff;
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn-ghost {
+      color: var(--dark); font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .btn-ghost:hover { gap: 0.7rem; }
+    .hero-trust {
+      margin-top: 2.5rem;
+      display: flex; gap: 2rem; flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--mid); }
+    .trust-item span { font-size: 1.1rem; }
+
+    /* Hero visual */
+    .hero-visual { flex: 1; display: flex; justify-content: center; }
+    .charm-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; max-width: 380px;
+    }
+    .charm-card {
+      border-radius: 20px; overflow: hidden;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--warm), #fff);
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .charm-card:hover { transform: translateY(-4px); }
+    .charm-card::after {
+      content: attr(data-label);
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.9);
+      font-size: 0.7rem; font-weight: 600; color: var(--dark);
+      text-align: center; padding: 0.4rem;
+    }
+    .charm-card.large { grid-column: span 2; aspect-ratio: 2/1; font-size: 5rem; }
+    .charm-card.pink-bg  { background: linear-gradient(135deg, #ffd6e7, #fff0f7); }
+    .charm-card.blue-bg  { background: linear-gradient(135deg, #d6eeff, #f0f9ff); }
+    .charm-card.green-bg { background: linear-gradient(135deg, #d6ffd6, #f0fff0); }
+    .charm-card.yellow-bg{ background: linear-gradient(135deg, #fff9d6, #fffff0); }
+
+    /* ─── Section shared ─── */
+    section { padding: 100px 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--pink); text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--mid); font-size: 1.05rem; line-height: 1.7; max-width: 520px; }
+
+    /* ─── Products ─── */
+    .products { background: var(--warm); }
+    .products-header { text-align: center; margin-bottom: 3.5rem; }
+    .products-header .section-sub { margin: 0 auto; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+    .product-img {
+      aspect-ratio: 1; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .product-info { padding: 1.2rem 1.4rem 1.4rem; }
+    .product-name {
+      font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem;
+    }
+    .product-desc { font-size: 0.85rem; color: var(--mid); margin-bottom: 1rem; line-height: 1.5; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-weight: 700; font-size: 1.05rem; }
+    .product-btn {
+      background: var(--dark); color: #fff;
+      padding: 0.45rem 1.1rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600; text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .product-btn:hover { opacity: 0.75; }
+    .rainbow-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #f9a8c9, #fde68a, #a8e6cf, #89c4e1, #c3b1e1, #ff8c7a);
+    }
+
+    /* ─── Custom ─── */
+    .custom-section {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+    }
+    .custom-section .section-label { color: var(--pink); }
+    .custom-section .section-title { color: #fff; margin: 0 auto 1rem; }
+    .custom-section .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+    .custom-steps {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 3rem;
+    }
+    .step {
+      flex: 1; min-width: 200px; max-width: 260px;
+      padding: 2rem 1.5rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      background: var(--pink); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; margin: 0 auto 1rem;
+      font-size: 0.9rem;
+    }
+    .step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .btn-pink {
+      background: var(--pink); color: #fff;
+      padding: 0.9rem 2.2rem; border-radius: 100px;
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-pink:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,168,201,0.4); }
+
+    /* ─── Reviews ─── */
+    .reviews { background: var(--cream); }
+    .reviews-header { text-align: center; margin-bottom: 3rem; }
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .review-card {
+      background: #fff; border-radius: 20px;
+      padding: 1.8rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .stars { color: #fbbf24; font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .review-text { font-size: 0.9rem; line-height: 1.7; color: var(--mid); margin-bottom: 1rem; }
+    .reviewer { font-size: 0.82rem; font-weight: 600; }
+
+    /* ─── About ─── */
+    .about {
+      background: var(--warm);
+      display: flex; align-items: center; gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .about-visual {
+      flex: 1; min-width: 280px;
+      background: var(--cream);
+      border-radius: 24px;
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+    }
+    .about-text { flex: 1; min-width: 280px; }
+    .about-text .section-sub { margin-bottom: 1.5rem; }
+    .about-pills { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .pill {
+      background: #fff; border: 1px solid rgba(0,0,0,0.08);
+      padding: 0.4rem 1rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* ─── CTA Banner ─── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+      text-align: center; color: #fff;
+      padding: 80px 5%;
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900; margin-bottom: 1rem;
+    }
+    .cta-banner p { font-size: 1.1rem; opacity: 0.85; margin-bottom: 2rem; }
+    .btn-white {
+      background: #fff; color: var(--dark);
+      padding: 0.9rem 2.2rem; border-radius: 100px;
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 2rem 5%;
+      font-size: 0.82rem;
+    }
+    footer strong { color: #fff; }
+
+    /* ─── Scroll animations ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column; gap: 2.5rem; }
+      .charm-grid { grid-template-columns: 1fr 1fr; max-width: 100%; }
+      .charm-card.large { grid-column: span 2; }
+      .nav-links { display: none; }
+      .about { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">OH. <span>So Charming</span></a>
+    <ul class="nav-links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#custom">Custom</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a class="nav-cta" href="https://www.instagram.com/0hsocharming/" target="_blank">Order Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="hero-inner">
+      <div class="hero-text fade-up">
+        <div class="hero-badge">Handmade in the UK</div>
+        <h1>Your phone deserves to be <em>charming</em></h1>
+        <p class="hero-sub">Handcrafted phone &amp; bag charms made with love. Choose from our collection or go fully custom — your colours, your vibe, your charm.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#shop">Shop Charms</a>
+          <a class="btn-ghost" href="#custom">Custom order →</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><span>🤍</span> 100% handmade</div>
+          <div class="trust-item"><span>✨</span> Custom colours</div>
+          <div class="trust-item"><span>📦</span> UK delivery</div>
+        </div>
+      </div>
+      <div class="hero-visual fade-up">
+        <div class="charm-grid">
+          <div class="charm-card large pink-bg" data-label="Beaded Phone Charms">🌈</div>
+          <div class="charm-card blue-bg" data-label="Pearl Mix">🤍</div>
+          <div class="charm-card yellow-bg" data-label="Smiley Face">😊</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAINBOW BAR -->
+  <div class="rainbow-bar"></div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="shop">
+    <div class="products-header fade-up">
+      <div class="section-label">The Collection</div>
+      <h2 class="section-title">Charms for every vibe</h2>
+      <p class="section-sub">Each one handmade with carefully chosen beads, charms &amp; love. No two are exactly the same — that's the beauty of it.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card fade-up">
+        <div class="rainbow-bar"></div>
+        <div class="product-img" style="background:linear-gradient(135deg,#ffd6e7,#fff0f7)">🌈</div>
+        <div class="product-info">
+          <div class="product-name">Rainbow Beaded Charm</div>
+          <div class="product-desc">Classic multicolour beads with optional letter or smiley detail. Fits any phone case loop.</div>
+          <div class="product-footer">
+            <span class="product-price">From £6</span>
+            <a class="product-btn" href="https://www.instagram.com/0hsocharming/" target="_blank">Order via DM</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-up">
+        <div class="rainbow-bar"></div>
+        <div class="product-img" style="background:linear-gradient(135deg,#d6eeff,#f0f9ff)">🤍</div>
+        <div class="product-info">
+          <div class="product-name">Pearl &amp; Bead Mix</div>
+          <div class="product-desc">Elegant pearl beads mixed with coloured accents. Perfect balance of cute &amp; chic.</div>
+          <div class="product-footer">
+            <span class="product-price">From £7</span>
+            <a class="product-btn" href="https://www.instagram.com/0hsocharming/" target="_blank">Order via DM</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-up">
+        <div class="rainbow-bar"></div>
+        <div class="product-img" style="background:linear-gradient(135deg,#d6ffd6,#f0fff0)">😊</div>
+        <div class="product-info">
+          <div class="product-name">Smiley Face Charm</div>
+          <div class="product-desc">Fun smiley bead focal with coloured surround. A fan favourite — always makes people smile.</div>
+          <div class="product-footer">
+            <span class="product-price">From £7</span>
+            <a class="product-btn" href="https://www.instagram.com/0hsocharming/" target="_blank">Order via DM</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-up">
+        <div class="rainbow-bar"></div>
+        <div class="product-img" style="background:linear-gradient(135deg,#e8d6ff,#f8f0ff)">🔤</div>
+        <div class="product-info">
+          <div class="product-name">Name / Letter Charm</div>
+          <div class="product-desc">Personalise with your name or initials using letter beads. The perfect gift idea.</div>
+          <div class="product-footer">
+            <span class="product-price">From £8</span>
+            <a class="product-btn" href="https://www.instagram.com/0hsocharming/" target="_blank">Order via DM</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-up">
+        <div class="rainbow-bar"></div>
+        <div class="product-img" style="background:linear-gradient(135deg,#fff9d6,#fffff0)">👜</div>
+        <div class="product-info">
+          <div class="product-name">Bag Charm / Keychain</div>
+          <div class="product-desc">Clip it to your bag, keys, or pencil case. Same handmade quality, instant accessory upgrade.</div>
+          <div class="product-footer">
+            <span class="product-price">From £8</span>
+            <a class="product-btn" href="https://www.instagram.com/0hsocharming/" target="_blank">Order via DM</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-up">
+        <div class="rainbow-bar"></div>
+        <div class="product-img" style="background:linear-gradient(135deg,#ffd6d6,#fff0f0)">✨</div>
+        <div class="product-info">
+          <div class="product-name">Fully Custom Charm</div>
+          <div class="product-desc">Your colours, your charms, your design. Send a DM with your vision and we'll make it happen.</div>
+          <div class="product-footer">
+            <span class="product-price">From £9</span>
+            <a class="product-btn" href="https://www.instagram.com/0hsocharming/" target="_blank">Custom order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM ORDER -->
+  <section class="custom-section" id="custom">
+    <div class="section-label">Bespoke</div>
+    <h2 class="section-title" style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); letter-spacing:-0.02em; margin-bottom:1rem;">Want something unique?</h2>
+    <p class="section-sub">Every charm we make is handcrafted — so going fully custom is easy. Just tell us your idea.</p>
+    <div class="custom-steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h3>Send us a DM</h3>
+        <p>Message @0hsocharming on Instagram with your idea, colours, or any inspo pics you have.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <h3>We plan your charm</h3>
+        <p>We'll suggest bead combinations and confirm details before we start making anything.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <h3>Handmade for you</h3>
+        <p>Your charm is made by hand, photographed, and shipped with care. Ready to receive compliments.</p>
+      </div>
+    </div>
+    <a class="btn-pink" href="https://www.instagram.com/0hsocharming/" target="_blank">Start a custom order →</a>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="reviews-header fade-up">
+      <div class="section-label">Happy customers</div>
+      <h2 class="section-title">People love their charms</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Ordered a custom charm with my name and fave colours — it came out even better than I imagined! So many people have asked me where I got it from. Will definitely be ordering again!"</p>
+        <div class="reviewer">— @emmaxrose</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Bought the rainbow beaded charm as a birthday gift and my friend absolutely loved it. Really good quality for the price and packaged so cutely. 10/10!"</p>
+        <div class="reviewer">— @hxnnah.x</div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"I've ordered three times now! Every charm is perfect. Love being able to pick my own colours. The bag charm I got last time gets so many compliments."</p>
+        <div class="reviewer">— @bellarose.co</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual fade-up">🧵</div>
+    <div class="about-text fade-up">
+      <div class="section-label">The story</div>
+      <h2 class="section-title">Made with love, one bead at a time</h2>
+      <p class="section-sub">OH. So Charming started as a passion project — a love of colour, handmade things, and making people smile. Every charm is made by hand, with care, and shipped with a little note.</p>
+      <p class="section-sub" style="margin-top:1rem;">We believe your accessories should feel like <em>you</em>. That's why we offer endless custom options — because no two people are exactly the same, and neither should their charms be.</p>
+      <div class="about-pills" style="margin-top:1.5rem;">
+        <span class="pill">🤍 100% handmade</span>
+        <span class="pill">🎨 Custom colours</span>
+        <span class="pill">📦 UK delivery</span>
+        <span class="pill">💌 Gift wrapping</span>
+        <span class="pill">✨ Made with love</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <h2>Ready to find your charm?</h2>
+    <p>Slide into our DMs on Instagram and we'll sort you out ✨</p>
+    <a class="btn-white" href="https://www.instagram.com/0hsocharming/" target="_blank">Message @0hsocharming</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <strong>OH. So Charming</strong> · Handmade phone &amp; bag charms · UK 🇬🇧</p>
+    <p style="margin-top:0.5rem;"><a href="https://www.instagram.com/0hsocharming/" target="_blank" style="color:var(--pink);text-decoration:none;">@0hsocharming</a> on Instagram</p>
+  </footer>
+
+  <script>
+    // Scroll fade-in
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
